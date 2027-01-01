@@ -63,6 +63,9 @@ Route::get('login/employer/{provider}', 'Company\Auth\LoginController@redirectTo
 Route::get('login/employer/{provider}/callback', 'Company\Auth\LoginController@handleProviderCallback');
 
 Route::post('/import-records', [ImportController::class,'store'])->name('import');
+Route::get('contact-us', 'ContactController@index')->name('contact.us');
+Route::post('contact-us', 'ContactController@postContact')->name('contact.us.post');
+Route::get('contact-us-thanks', 'ContactController@thanks')->name('contact.us.thanks');
 
 
 
@@ -74,25 +77,25 @@ Route::post('tinymce-image_upload-front', 'TinyMceController@uploadImage')->name
 Route::get('cronjob/send-alerts', 'AlertCronController@index')->name('send-alerts');
 Route::post('subscribe-newsletter', 'SubscriptionController@getSubscription')->name('subscribe.newsletter');
 /* * ******** OrderController ************ */
-include_once($real_path . 'order.php');
+require $real_path . 'order.php';
 /* * ******** CmsController ************ */
-include_once($real_path . 'cms.php');
+require $real_path . 'cms.php';
 /* * ******** JobController ************ */
-include_once($real_path . 'job.php');
+require $real_path . 'job.php';
 /* * ******** ContactController ************ */
-include_once($real_path . 'contact.php');
+require $real_path . 'contact.php';
 /* * ******** CompanyController ************ */
-include_once($real_path . 'company.php');
+require $real_path . 'company.php';
 /* * ******** AjaxController ************ */
-include_once($real_path . 'ajax.php');
+require $real_path . 'ajax.php';
 /* * ******** UserController ************ */
-include_once($real_path . 'site_user.php');
+require $real_path . 'site_user.php';
 /* * ******** User Auth ************ */
 Auth::routes(['verify' => true]);
 /* * ******** Company Auth ************ */
-include_once($real_path . 'company_auth.php');
+require $real_path . 'company_auth.php';
 /* * ******** Admin Auth ************ */
-include_once($real_path . 'admin_auth.php');
+require $real_path . 'admin_auth.php';
 Route::get('blog', 'BlogController@index')->name('blogs');
 Route::get('blog/search', 'BlogController@search')->name('blog-search');
 Route::get('blog/{slug}', 'BlogController@details')->name('blog-detail');
@@ -110,7 +113,7 @@ Route::get('cronjob/set-total-country', 'Job8Controller@set_count_country')->nam
 Route::get('cronjob/set-total-companies', 'Job8Controller@set_count_company')->name('set_count_company');
 Route::get('cronjob/set-total-jobType', 'Job8Controller@set_count_jobType')->name('set_count_jobType');
 Route::get('cronjob/remove-duplicates', 'Job8Controller@remove_duplicates')->name('remove_duplicates');
-Route::get('cronjob/set-count-company', 'Job8Controller@set_count_company')->name('set_count_company');
+Route::get('cronjob/set-count-company', 'Job8Controller@set_count_company')->name('cronjob.set-count-company');
 Route::get('cronjob/remove-duplicate-companies', 'Job8Controller@remove_duplicates')->name('remove-duplicate-companies');
 Route::get('cronjob/recover-companies', 'Job8Controller@recover_companies')->name('recover-companies');
 Route::get('cronjob/recover-jobs', 'Job8Controller@recover_jobs')->name('recover-jobs');

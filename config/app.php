@@ -150,7 +150,6 @@ return [
         App\Providers\AuthServiceProvider::class,
         // App\Providers\BroadcastServiceProvider::class,
         App\Providers\EventServiceProvider::class,
-        Jrean\UserVerification\UserVerificationServiceProvider::class,
         App\Providers\RouteServiceProvider::class,
         App\Providers\ComposerServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
@@ -214,6 +213,5 @@ return [
         'APAuthHelp' => App\Helpers\AdminAuthorizationHelper::class,
         'MiscHelper' => App\Helpers\MiscHelper::class,
         'NoCaptcha' => Anhskohbo\NoCaptcha\Facades\NoCaptcha::class,
-        'UserVerification' => Jrean\UserVerification\Facades\UserVerification::class,
     ],
 ];

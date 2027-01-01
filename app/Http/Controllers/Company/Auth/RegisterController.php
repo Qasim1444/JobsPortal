@@ -9,8 +9,6 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
-use Jrean\UserVerification\Traits\VerifiesUsers;
-use Jrean\UserVerification\Facades\UserVerification;
 use App\Http\Requests\Front\CompanyFrontRegisterFormRequest;
 use Illuminate\Auth\Events\Registered;
 use App\Events\CompanyRegistered;
@@ -31,7 +29,6 @@ class RegisterController extends Controller
      */
 
 use RegistersUsers;
-    use VerifiesUsers;
 
     /**
      * Where to redirect users after registration.
@@ -86,9 +83,31 @@ use RegistersUsers;
         event(new Registered($company));
         event(new CompanyRegistered($company));
         $this->guard()->login($company);
-        UserVerification::generate($company);
-        UserVerification::send($company, 'Company Verification', config('mail.recieve_to.address'), config('mail.recieve_to.name'));
+        $company->sendEmailVerificationNotification();
         return $this->registered($request, $company) ?: redirect($this->redirectPath());
+    }
+
+    public function getVerification($token)
+    {
+        $company = Company::where('verification_token', $token)->first();
+
+        if (!$company) {
+            return redirect()->route('company.email-verification.error');
+        }
+
+        if (!$company->hasVerifiedEmail()) {
+            $company->markEmailAsVerified();
+        }
+
+        $company->verified = 1;
+        $company->save();
+
+        return redirect('/company-home')->with('verified', true);
+    }
+
+    public function getVerificationError()
+    {
+        return view('company.verify');
     }
 
 }

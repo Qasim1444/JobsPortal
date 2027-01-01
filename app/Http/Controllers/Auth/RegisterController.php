@@ -8,8 +8,6 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Auth\RegistersUsers;
-use Jrean\UserVerification\Traits\VerifiesUsers;
-use Jrean\UserVerification\Facades\UserVerification;
 use App\Http\Requests\Front\UserFrontRegisterFormRequest;
 use Illuminate\Auth\Events\Registered;
 use App\Events\UserRegistered;
@@ -28,7 +26,6 @@ class RegisterController extends Controller
      */
 
 use RegistersUsers;
-    use VerifiesUsers;
 
     /**
      * Where to redirect users after registration.
@@ -65,9 +62,28 @@ use RegistersUsers;
         event(new Registered($user));
         event(new UserRegistered($user));
         $this->guard()->login($user);
-        UserVerification::generate($user);
-        UserVerification::send($user, 'User Verification', config('mail.recieve_to.address'), config('mail.recieve_to.name'));
+        $user->sendEmailVerificationNotification();
         return $this->registered($request, $user) ?: redirect($this->redirectPath());
+    }
+
+    public function getVerification($token)
+    {
+        $user = User::where('verification_token', $token)->first();
+
+        if (!$user) {
+            return redirect()->route('email-verification.error');
+        }
+
+        if (!$user->hasVerifiedEmail()) {
+            $user->markEmailAsVerified();
+        }
+
+        return redirect('/home')->with('verified', true);
+    }
+
+    public function getVerificationError()
+    {
+        return view('auth.verify');
     }
     
     public function notVerified()

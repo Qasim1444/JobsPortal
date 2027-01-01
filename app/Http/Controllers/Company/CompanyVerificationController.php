@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Company;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Auth;
-use Jrean\UserVerification\Traits\VerifiesUsers;
-use Jrean\UserVerification\Facades\UserVerification;
 
 class CompanyVerificationController extends Controller
 {
@@ -28,10 +26,7 @@ class CompanyVerificationController extends Controller
         
         $company = Auth::guard('company')->user();
         
-        UserVerification::generate($company);
-        UserVerification::send($company, 'Company Verification', config('mail.recieve_to.address'), config('mail.recieve_to.name'));
-
-       // Auth::guard('company')->user()->sendEmailVerificationNotification();
+        $company->sendEmailVerificationNotification();
 
         return back()->with('resent', true);
     }

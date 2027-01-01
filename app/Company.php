@@ -27,11 +27,11 @@ use Illuminate\Notifications\Notifiable;
 use App\Notifications\CompanyResetPassword;
 
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;
 
 
-
-class Company extends Authenticatable
-
+class Company extends Authenticatable implements MustVerifyEmail
 {
 
 
@@ -41,6 +41,7 @@ class Company extends Authenticatable
     use Featured;
 
     use Notifiable;
+    use MustVerifyEmailTrait;
 
     use JobTrait;
 

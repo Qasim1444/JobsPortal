@@ -12,6 +12,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 class User extends Authenticatable implements MustVerifyEmail
 {
     use Notifiable;
+    use \Illuminate\Auth\MustVerifyEmail;
     use CountryStateCity;
     use CommonUserFunctions;
     /**

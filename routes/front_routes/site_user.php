@@ -2,7 +2,7 @@
 
 /* * ******** UserController ************ */
 Route::get('my-profile', 'UserController@myProfile')->name('my.profile');
-Route::put('my-profile', 'UserController@updateMyProfile')->name('my.profile');
+Route::put('my-profile', 'UserController@updateMyProfile')->name('my.profile.update');
 Route::get('build-resume', 'UserController@buildResume')->name('build.resume');
 Route::get('view-public-profile/{id}', 'UserController@viewPublicProfile')->name('view.public.profile');
 Route::post('update-front-profile-summary/{id}', 'UserController@updateProfileSummary')->name('update.front.profile.summary');
