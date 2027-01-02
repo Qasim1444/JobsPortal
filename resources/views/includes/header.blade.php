@@ -1,13 +1,13 @@
-<div class="header" id="siteheader">
+<div class="header jp-site-header" id="siteheader">
     <div class="container-fluid">
         <div class="row">
-            <div class="col-lg-2 col-md-12 col-12"> <a href="{{url('/')}}" class="logo"><img src="{{ asset('/') }}sitesetting_images/thumb/{{ $siteSetting->site_logo }}" alt="{{ $siteSetting->site_name }}" /></a>
+            <div class="col-lg-3 col-md-12 col-12"> <a href="{{url('/')}}" class="logo"><img src="{{ asset('/') }}sitesetting_images/thumb/{{ $siteSetting->site_logo }}" alt="{{ $siteSetting->site_name }}" /></a>
                 <div class="navbar-header navbar-light">
                     <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#nav-main" aria-controls="nav-main" aria-expanded="false" aria-label="Toggle navigation"> <i class="fas fa-bars"></i></button>
                 </div>
                 <div class="clearfix"></div>
             </div>
-            <div class="col-lg-10 col-md-12 col-12"> 
+            <div class="col-lg-9 col-md-12 col-12">
 
                 <!-- Nav start -->
                 <nav class="navbar navbar-expand-lg navbar-light">
@@ -70,10 +70,10 @@
                             @endif 
                             
                             @if(!Auth::user() && !Auth::guard('company')->user())
-                            <li class="nav-item"><a href="javascript:void();" data-bs-toggle="modal" data-bs-target="#headlogin" class="nav-link">{{__('Sign in')}}</a> </li>
+                            <li class="nav-item jp-nav-auth-start"><a href="javascript:void();" data-bs-toggle="modal" data-bs-target="#headlogin" class="nav-link">{{__('Sign in')}}</a> </li>
 							              <li class="nav-item register"><a href="javascript:void();" data-bs-toggle="modal" data-bs-target="#headregister" class="nav-link register">{{__('Register')}}</a> </li>                            
                             @endif
-                            <li class="dropdown userbtn"><a href="{{url('/')}}"><img src="{{asset('/')}}images/lang.png" alt="Change Language" class="userimg" /></a>
+                            <li class="dropdown userbtn jp-nav-language"><a href="{{url('/')}}" aria-label="{{__('Change Language')}}"><i class="fas fa-globe" aria-hidden="true"></i><i class="fas fa-chevron-down jp-nav-language-chevron" aria-hidden="true"></i></a>
                                 <ul class="dropdown-menu">
                                     @foreach($siteLanguages as $siteLang)
                                     <li><a href="javascript:;" onclick="event.preventDefault(); document.getElementById('locale-form-{{$siteLang->iso_code}}').submit();" class="nav-link">{{$siteLang->native}}</a>

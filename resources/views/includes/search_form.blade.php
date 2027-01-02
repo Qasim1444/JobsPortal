@@ -28,7 +28,7 @@
                 {!! Form::select('city_id[]', ['' => __('Select City')], Request::get('city_id', null), array('class'=>'form-control', 'id'=>'city_id')) !!}
             </span>        
        
-        <button type="submit" class="btn"><i class="fas fa-search"></i></button>
+        <button type="submit" class="btn"><i class="fas fa-search" aria-hidden="true"></i>{{__('Search')}}</button>
        
 	
 			    </div>
@@ -52,7 +52,7 @@
 				<input type="text"  name="search" id="jbsearch" value="{{Request::get('search', '')}}" class="form-control" placeholder="{{__('Enter Skills or job title')}}" autocomplete="off" />
 				{!! Form::select('functional_area_id[]', ['' => __('Select Functional Area')]+$functionalAreas, Request::get('functional_area_id', null), array('class'=>'form-control', 'id'=>'functional_area_id')) !!}
 
-                <button type="submit" class="btn"><i class="fas fa-search"></i></button>
+                <button type="submit" class="btn"><i class="fas fa-search" aria-hidden="true"></i>{{__('Search')}}</button>
 				
 			</div>
 			

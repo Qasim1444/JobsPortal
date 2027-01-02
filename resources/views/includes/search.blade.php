@@ -1,86 +1,35 @@
+<?php $widget = widget(5); ?>
 
-
-
-<div class="searchwrap">
-
-<div class="container">
-    
-    <div class="row">
-        <div class="col-lg-6">
-    
-            <div class="srjobseeker">
+<section class="searchwrap jp-hero-wrap">
+    <div class="container-fluid">
+        <div class="jp-hero">
+            <div class="jp-hero__content">
                 <div class="bxsrctxt">
-                    <?php $widget =widget(5); ?>
                     @if(Auth::guard('company')->check())
-                    <h1>{{__('Find Top Skilled Candidates')}}.</h1>
-                    <p>{{__("Simply enter your resume criteria to instantly search from millions of live, top quality resumes")}}</p>
+                        <h1>{{ __('Find top skilled') }} <span>{{ __('candidates.') }}</span></h1>
+                        <p>{{ __('Simply enter your resume criteria to instantly search from millions of live, top quality resumes') }}</p>
                     @else
-                    <h1>{{ __($widget->extra_field_1) }}</h1>
-<p>{{ __($widget->extra_field_2) }}</p>
-
+                        <h1>{{ __('Ready to find your') }} <span>{{ __('dream job?') }}</span></h1>
+                        <p>{{ __('Search thousands of job opportunities, connect with top companies, and take the next step in your career.') }}</p>
                     @endif
-                    
-                    
                 </div>
-                <div class="searchbarbt">
+
+                <div class="searchbarbt jp-hero__search {{ Auth::guard('company')->check() ? 'jp-hero__search--employer' : '' }}">
                     @include('includes.search_form')
                 </div>
-                
-                
-               
-                
-            </div>
-   
-        </div>
-        <div class="col-lg-6">
-            @if((bool)$siteSetting->is_slider_active)
-            <!-- Revolution slider start -->
-            <div class="tp-banner-container">
-                <div class="tp-banner" >
-                    <ul>
-                    @if(isset($sliders) && count($sliders))
-                        @foreach($sliders as $slide)
-                        <!--Slide-->
-                        <li data-slotamount="7" data-transition="slotzoom-horizontal" data-masterspeed="1000" data-saveperformance="on"> <img alt="{{$slide->slider_heading}}" src="{{asset('/')}}images/dummy.png" data-lazyload="{{ ImgUploader::print_image_src('/slider_images/'.$slide->slider_image) }}">
-                            <div class="caption lft large-title tp-resizeme slidertext1" data-x="center" data-y="90" data-speed="600" data-start="1600">{{$slide->slider_heading}}</div>
-                            <div class="caption lfb large-title tp-resizeme sliderpara" data-x="center" data-y="140" data-speed="600" data-start="2800">{!!$slide->slider_description!!}</div>
-                            <div class="caption lfb large-title tp-resizeme slidertext5" data-x="center" data-y="200" data-speed="600" data-start="3500"><a href="{{$slide->slider_link}}">{{$slide->slider_link_text}}</a></div>
-                        </li>
-                        <!--Slide end--> 
-                        @endforeach
-                        @endif
-                    </ul>
+
+                <div class="jp-hero__proof" aria-label="Job portal highlights">
+                    <div class="jp-hero__proof-item"><i class="fas fa-briefcase" aria-hidden="true"></i><span>{{ __('Thousands of') }}<br>{{ __('Job Openings') }}</span></div>
+                    <div class="jp-hero__proof-item"><i class="far fa-building" aria-hidden="true"></i><span>{{ __('Top') }}<br>{{ __('Companies') }}</span></div>
+                    <div class="jp-hero__proof-item"><i class="fas fa-users" aria-hidden="true"></i><span>{{ __('Build Your') }}<br>{{ __('Career') }}</span></div>
                 </div>
             </div>
-            <!-- Revolution slider end --> 
-            
 
-
-            @else
-
-            <div class="homesearchimg"><img src="{{asset('images/'.widget(5)->extra_image_1)}}"></div>
-
-
-            @endif
-
-
+            <div class="jp-hero__vacancy" aria-hidden="true">
+                <span class="jp-hero__vacancy-icon"><i class="fas fa-briefcase"></i></span>
+                <span class="jp-hero__vacancy-copy"><small>{{ __('New Vacancy') }}</small><strong>{{ __('Senior Software Engineer') }}</strong><em><i class="fas fa-map-marker-alt"></i> {{ __('Remote') }} <b>·</b> <i class="far fa-building"></i> {{ __('TechCorp') }}</em></span>
+                <i class="fas fa-chevron-right jp-hero__vacancy-arrow"></i>
+            </div>
         </div>
-    </div>   
-
-</div>
-</div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    </div>
+</section>
