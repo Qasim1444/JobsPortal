@@ -48,7 +48,9 @@ class CustomConfigServiceProvider extends ServiceProvider
 
                 'from' => [
 
-                    'address' => $settings->mail_from_address,
+                'address' => filter_var((string) $settings->mail_username, FILTER_VALIDATE_EMAIL)
+                    ? $settings->mail_username
+                    : $settings->mail_from_address,
 
                     'name' => $settings->mail_from_name
 

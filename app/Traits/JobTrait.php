@@ -203,7 +203,9 @@ trait JobTrait
         $job->job_experience_id = $request->input('job_experience_id');
 
         $job->salary_period_id = $request->input('salary_period_id');
-        $job->external_job = $request->input('external_job');
+        // A job is internal unless the form explicitly marks it as external.
+        // This also keeps older/custom forms compatible when they omit the field.
+        $job->external_job = $request->input('external_job') === 'yes' ? 'yes' : 'no';
         $job->job_link = $request->input('job_link');
 
         return $job;
