@@ -3,7 +3,7 @@
 <!-- BEGIN LOGIN -->
 <div class="content">
     <!-- BEGIN FORGOT PASSWORD FORM -->
-    <form class="form-horizontal" role="form" method="POST" action="{{ route('admin.password.request') }}">
+    <form class="form-horizontal" role="form" method="POST" action="{{ route('admin.password.update') }}">
         {{ csrf_field() }}
         <input type="hidden" name="token" value="{{ $token }}">
         <h3 class="font-green">Reset Password</h3>

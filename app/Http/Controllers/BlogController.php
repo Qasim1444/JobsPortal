@@ -124,11 +124,18 @@ class BlogController extends Controller
 
     {
 
-        $data['blog'] = Blog::where('slug','like','%'. $slug.'%')->where('lang', 'like', \App::getLocale())->first();
+        $data['blog'] = Blog::where('slug', $slug)->where('lang', \App::getLocale())->first();
+        abort_unless($data['blog'], 404);
 
         $data['blog_categories'] = Blog_category::get();
 
 		$data['categories'] = Blog_category::get();
+        $data['comments'] = DB::table('blog_comments')->where('blog_id', $data['blog']->id)->whereNull('parent_id')->orderBy('created_at')->get();
+        foreach ($data['comments'] as $comment) {
+            $comment->replies = DB::table('blog_comments')->where('parent_id', $comment->id)->orderBy('created_at')->get();
+        }
+        $data['like_count'] = DB::table('blog_reactions')->where('blog_id', $data['blog']->id)->count();
+        $data['liked'] = DB::table('blog_reactions')->where('blog_id', $data['blog']->id)->where('visitor_key', session()->getId())->exists();
 
          $data['seo'] = (object) array(
 
@@ -144,6 +151,59 @@ class BlogController extends Controller
 
         return view('blog_detail')->with($data);
 
+    }
+
+    public function comment(Request $request, $blogId)
+    {
+        $blog = Blog::findOrFail($blogId);
+        $validated = $request->validate([
+            'name' => auth()->check() ? 'nullable|string|max:120' : 'required|string|max:120',
+            'email' => 'nullable|email|max:190',
+            'body' => 'required|string|min:2|max:2000',
+            'parent_id' => 'nullable|integer|exists:blog_comments,id',
+        ]);
+
+        if (!empty($validated['parent_id'])) {
+            $parent = DB::table('blog_comments')->where('id', $validated['parent_id'])->where('blog_id', $blog->id)->first();
+            if (!$parent || $parent->parent_id !== null) {
+                return back()->withErrors(['parent_id' => 'Replies must be attached to a comment on this article.']);
+            }
+        }
+
+        DB::table('blog_comments')->insert([
+            'blog_id' => $blog->id,
+            'parent_id' => $validated['parent_id'] ?? null,
+            'user_id' => auth()->id(),
+            'name' => auth()->user()->name ?? ($validated['name'] ?? 'Member'),
+            'email' => auth()->user()->email ?? ($validated['email'] ?? null),
+            'body' => $validated['body'],
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        return redirect()->route('blog-detail', $blog->slug)->with('blog_comment_added', true)->withFragment('comments');
+    }
+
+    public function like(Request $request, $blogId)
+    {
+        $blog = Blog::findOrFail($blogId);
+        $visitorKey = $request->session()->getId();
+        $reaction = DB::table('blog_reactions')->where('blog_id', $blog->id)->where('visitor_key', $visitorKey);
+
+        if ($reaction->exists()) {
+            $reaction->delete();
+            $liked = false;
+        } else {
+            DB::table('blog_reactions')->insertOrIgnore([
+                'blog_id' => $blog->id,
+                'visitor_key' => $visitorKey,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+            $liked = true;
+        }
+
+        return response()->json(['liked' => $liked, 'count' => DB::table('blog_reactions')->where('blog_id', $blog->id)->count()]);
     }
 
     public function categories($slug)

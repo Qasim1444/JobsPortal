@@ -29,6 +29,8 @@
                         foreach ($data as $cat) {
                             $cate_array[] = "<a href='" . url('/blog/category/') . "/" . $cat->slug . "'>$cat->heading</a>";
                         }
+                        $like_count = DB::table('blog_reactions')->where('blog_id', $blog->id)->count();
+                        $liked = DB::table('blog_reactions')->where('blog_id', $blog->id)->where('visitor_key', session()->getId())->exists();
                         ?>
                         <li class="col-lg-6">
                             <div class="bloginner">
@@ -40,6 +42,7 @@
                                     </div>
                                 </div>
                                 <p>{!! \Illuminate\Support\Str::limit($blog->content, $limit = 150, $end = '...') !!}</p>
+                                @include('includes.blog_actions', ['blog' => $blog, 'like_count' => $like_count, 'liked' => $liked])
 
                             </div>
                         </li>
@@ -96,6 +99,14 @@
 
 @include('includes.footer')
 @endsection
+@push('styles')
+<style>
+#blog-content .bloginner{height:100%;padding:0 0 18px;background:#fff;border:1px solid #e8e9f2;border-radius:16px;overflow:hidden;box-shadow:0 8px 24px rgba(28,32,66,.045)}#blog-content .blogList{row-gap:22px}#blog-content .bloginner .postimg{overflow:hidden;background:#f2eff9}#blog-content .bloginner .postimg img{width:100%;height:220px;object-fit:cover;display:block}#blog-content .bloginner .post-header,#blog-content .bloginner>p,#blog-content .bloginner>.blog-actions{margin-left:18px;margin-right:18px}#blog-content .bloginner .post-header{margin-top:18px}#blog-content .bloginner .post-header h4{font-size:19px;line-height:1.35}#blog-content .bloginner .post-header h4 a{color:#17213c}#blog-content .bloginner>p{color:#68738a;line-height:1.65;margin-top:12px}#blog-content .blog-actions{margin-top:16px}.blogsidebar .widget{background:#fff;border:1px solid #e8e9f2;border-radius:14px;padding:18px}
+</style>
+@endpush
+@push('scripts')
+@include('includes.blog_interactions_script')
+@endpush
 @push('styles')
 <style>
 .plus-minus-input {

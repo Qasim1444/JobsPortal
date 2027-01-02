@@ -27,7 +27,7 @@ Route::get('jobs-autocomplete', function (\Illuminate\Http\Request $request) {
   return response()->json($results);
 })->name('jobs.autocomplete');
 /* * ******** IndexController ************ */
-Route::get('/', 'IndexController@index')->name('index');
+Route::get('/', [IndexController::class, 'index'])->name('index');
 
 
 Route::get('/check-time', 'IndexController@checkTime')->name('check-time');
@@ -98,6 +98,8 @@ require $real_path . 'company_auth.php';
 require $real_path . 'admin_auth.php';
 Route::get('blog', 'BlogController@index')->name('blogs');
 Route::get('blog/search', 'BlogController@search')->name('blog-search');
+Route::post('blog/{blog}/comments', 'BlogController@comment')->middleware('throttle:5,1')->name('blog-comment');
+Route::post('blog/{blog}/like', 'BlogController@like')->middleware('throttle:30,1')->name('blog-like');
 Route::get('blog/{slug}', 'BlogController@details')->name('blog-detail');
 Route::get('/blog/category/{blog}', 'BlogController@categories')->name('blog-category');
 Route::get('/company-change-message-status', 'CompanyMessagesController@change_message_status')->name('company-change-message-status');

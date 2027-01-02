@@ -4,89 +4,29 @@
     <!-- BEGIN CONTENT BODY -->
     <div class="page-content" style="background-color:#eef1f5;"> 
         <!-- BEGIN PAGE HEADER-->     
-        <!-- BEGIN PAGE BAR -->
-        <div class="page-bar">
-            <ul class="page-breadcrumb">
-                <li> <a href="index.html">Home</a> <i class="fa fa-circle"></i> </li>
-                <li> <span>{{ $siteSetting->site_name }} Admin Panel</span> </li>
-            </ul>
-        </div>
-        <!-- END PAGE BAR --> 
-        <!-- BEGIN PAGE TITLE-->
-        <h3 class="page-title"> {{ $siteSetting->site_name }} Admin Panel <small>{{ $siteSetting->site_name }} Admin Panel</small> </h3>
+<!-- BEGIN PAGE TITLE-->
+        <h3 class="page-title">{{ $siteSetting->site_name }} Admin Panel</h3>
         <!-- END PAGE TITLE--> 
         <!-- END PAGE HEADER-->
-        <div class="row">
-            <div class="col-md-6 col-sm-6">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 green" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalTodaysUsers }}</span> </div>
-                            <div class="desc"> Todays Users </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 red" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalActiveUsers }}</span> </div>
-                            <div class="desc"> Active Users </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 blue" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalVerifiedUsers }}</span> </div>
-                            <div class="desc"> Verified Users </div>
-                        </div>
-                    </a> </div>
-            </div>
-            <div class="col-md-6 col-sm-6">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 green" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalTodaysCompanies }}</span> </div>
-                            <div class="desc"> Todays Companies </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 red" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalActiveCompanies }}</span> </div>
-                            <div class="desc"> Active Companies </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 blue" href="#">
-                        <div class="visual"> <i class="fa fa-user"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalInactiveCompanies }}</span> </div>
-                            <div class="desc"> Inactive Companies</div>
-                        </div>
-                    </a> </div>
-            </div>
-            <div class="col-md-6 col-sm-6">
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 red" href="#">
-                        <div class="visual"> <i class="fa fa-list"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalTodaysJobs }}</span> </div>
-                            <div class="desc"> Todays Jobs </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 blue" href="#">
-                        <div class="visual"> <i class="fa fa-list"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalActiveJobs }}</span> </div>
-                            <div class="desc"> Active Jobs </div>
-                        </div>
-                    </a> </div>
-                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12"> <a class="dashboard-stat dashboard-stat-v2 purple" href="#">
-                        <div class="visual"> <i class="fa fa-list"></i> </div>
-                        <div class="details">
-                            <div class="number"> <span data-counter="counterup" data-value="1349">{{ $totalFeaturedJobs }}</span> </div>
-                            <div class="desc"> Featured Jobs </div>
-                        </div>
-                    </a> </div>
-            </div>
+        <div class="admin-stats-grid">
+            <a class="dashboard-stat dashboard-stat-v2 green" href="#"><div class="visual"><i class="fa fa-user"></i></div><div class="details"><div class="number">{{ $totalTodaysUsers }}</div><div class="desc">Today’s Users</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 red" href="#"><div class="visual"><i class="fa fa-user"></i></div><div class="details"><div class="number">{{ $totalActiveUsers }}</div><div class="desc">Active Users</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 blue" href="#"><div class="visual"><i class="fa fa-user"></i></div><div class="details"><div class="number">{{ $totalVerifiedUsers }}</div><div class="desc">Verified Users</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 green" href="#"><div class="visual"><i class="fa fa-building"></i></div><div class="details"><div class="number">{{ $totalTodaysCompanies }}</div><div class="desc">Today’s Companies</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 red" href="#"><div class="visual"><i class="fa fa-building"></i></div><div class="details"><div class="number">{{ $totalActiveCompanies }}</div><div class="desc">Active Companies</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 blue" href="#"><div class="visual"><i class="fa fa-building"></i></div><div class="details"><div class="number">{{ $totalInactiveCompanies }}</div><div class="desc">Inactive Companies</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 red" href="#"><div class="visual"><i class="fa fa-list"></i></div><div class="details"><div class="number">{{ $totalTodaysJobs }}</div><div class="desc">Today’s Jobs</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 blue" href="#"><div class="visual"><i class="fa fa-list"></i></div><div class="details"><div class="number">{{ $totalActiveJobs }}</div><div class="desc">Active Jobs</div></div></a>
+            <a class="dashboard-stat dashboard-stat-v2 purple" href="#"><div class="visual"><i class="fa fa-list"></i></div><div class="details"><div class="number">{{ $totalFeaturedJobs }}</div><div class="desc">Featured Jobs</div></div></a>
         </div>
+        <style>
+            .admin-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 18px 0 24px; }
+            .admin-stats-grid > .dashboard-stat { display: block; width: 100%; min-width: 0; min-height: 120px; margin: 0; overflow: hidden; border-radius: 8px; }
+            .admin-stats-grid .details { right: 18px; }
+            .admin-stats-grid .details .desc { white-space: normal; line-height: 1.35; }
+            @media (max-width: 991px) { .admin-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            @media (max-width: 575px) { .admin-stats-grid { grid-template-columns: 1fr; gap: 12px; } }
+        </style>
         <div class="row">
             <div class="col-md-12 col-sm-12">
                 <div class="portlet light bordered">

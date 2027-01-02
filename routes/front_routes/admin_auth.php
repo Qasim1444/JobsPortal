@@ -6,7 +6,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('/login', 'Admin\Auth\LoginController@login');
     Route::get('/logout', 'Admin\Auth\LoginController@logout')->name('logout');
     Route::get('/password/reset', 'Admin\Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
+    Route::get('/password/email', function () {
+        return redirect()->route('admin.password.request');
+    });
     Route::post('/password/email', 'Admin\Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
     Route::get('/password/reset/{token}', 'Admin\Auth\ResetPasswordController@showResetForm')->name('password.reset');
-    Route::post('/password/reset', 'Admin\Auth\ResetPasswordController@reset');
+    Route::post('/password/reset', 'Admin\Auth\ResetPasswordController@reset')->name('password.update');
 });

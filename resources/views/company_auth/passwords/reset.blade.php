@@ -13,7 +13,7 @@
                 <div class="panel panel-default">
                     
                     <div class="panel-body">
-                        <form class="form-horizontal" method="POST" action="{{ route('company.password.request') }}">
+                        <form class="form-horizontal" method="POST" action="{{ route('company.password.update') }}">
                             {{ csrf_field() }}
                             <input type="hidden" name="token" value="{{ $token }}">
                             <div class="form-group{{ $errors->has('email') ? ' has-error' : '' }}">
